@@ -48,7 +48,8 @@
   <div class="code" id="code"></div>
   <a class="btn primary" id="open" href="#">Open in Wiserio</a>
   <a class="btn ghost" id="play" href="https://play.google.com/store/apps/details?id=com.golunex.wiserio">Get it on Google Play</a>
-  <div class="small" id="soon">New here? Get Wiserio on Google Play (coming soon to iPhone), then open it and enter the code under Friend Room → Join.</div>
+  <a class="btn ghost" id="appstore" href="https://apps.apple.com/app/id6833188618">Download on the App Store</a>
+  <div class="small" id="soon">New here? Get Wiserio on the App Store or Google Play, then open it and enter the code under Friend Room → Join.</div>
   <div class="small" id="bad" hidden>This link has no room code.</div>
 </main>
 <script>
@@ -56,8 +57,8 @@
   var tr = (navigator.language || "").toLowerCase().indexOf("tr") === 0;
   var T = tr ? {
     title: "Davet edildin!", lead: "Arkadaşının odasına katılmak ve aynı soruları oynamak için Wiserio'yu aç.",
-    open: "Wiserio'da aç", play: "Google Play'den indir", about: "Wiserio hakkında",
-    soon: "Wiserio sende yok mu? Google Play'den indir (iPhone'a çok yakında geliyor), sonra aç ve kodu Arkadaş Odası → Kodla katıl bölümüne yaz.",
+    open: "Wiserio'da aç", play: "Google Play'den indir", appstore: "App Store'dan indir", about: "Wiserio hakkında",
+    soon: "Wiserio sende yok mu? App Store'dan ya da Google Play'den indir, sonra aç ve kodu Arkadaş Odası → Kodla katıl bölümüne yaz.",
     bad: "Bu bağlantıda oda kodu yok."
   } : null;
   if (T) {
@@ -70,7 +71,10 @@
   var code = m[0];
   document.getElementById("code").textContent = code;
   var ua = navigator.userAgent || "";
-  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  // show only the store that fits the device (both on desktop)
+  if (ios) document.getElementById("play").hidden = true;
+  if (android) document.getElementById("appstore").hidden = true;
   // where Android goes when the app is not installed
   var STORE = "https://play.google.com/store/apps/details?id=com.golunex.wiserio";
   var url = android
